@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18202c"/>
+      <stop offset="100%" stop-color="#0f141d"/>
+    </linearGradient>
+    <linearGradient id="laptopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d3748"/>
+      <stop offset="100%" stop-color="#1a202c"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090d14"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Cool Slate Overhead Desk Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Desk Grid Texture -->
+  <g stroke="#334155" stroke-width="1" opacity="0.15">
+    <line x1="0" y1="135" x2="1200" y2="135"/>
+    <line x1="0" y1="270" x2="1200" y2="270"/>
+    <line x1="0" y1="405" x2="1200" y2="405"/>
+    <line x1="0" y1="540" x2="1200" y2="540"/>
+    <line x1="240" y1="0" x2="240" y2="675"/>
+    <line x1="480" y1="0" x2="480" y2="675"/>
+    <line x1="720" y1="0" x2="720" y2="675"/>
+    <line x1="960" y1="0" x2="960" y2="675"/>
+  </g>
+
+  <!-- Outside Cloud / Remote Symbols (Disconnected outside boundary) -->
+  <g opacity="0.35" stroke="#64748b" stroke-width="1.5" fill="none">
+    <!-- Top Right Cloud -->
+    <path d="M 980,140 a 25,25 0 0,1 35,-10 a 35,35 0 0,1 65,10 a 25,25 0 0,1 15,25 l -130,0 a 15,15 0 0,1 15,-25 z" />
+    <line x1="970" y1="130" x2="955" y2="115" stroke-dasharray="3 3"/>
+    <line x1="1040" y1="110" x2="1040" y2="90" stroke-dasharray="3 3"/>
+
+    <!-- Bottom Left Disconnected Network Node -->
+    <circle cx="160" cy="520" r="18"/>
+    <circle cx="120" cy="560" r="8"/>
+    <circle cx="210" cy="550" r="10"/>
+    <line x1="160" y1="520" x2="120" y2="560" stroke-dasharray="4 4"/>
+    <line x1="160" y1="520" x2="210" y2="550" stroke-dasharray="4 4"/>
+
+    <!-- Remote server icon in top left corner -->
+    <rect x="140" y="110" width="60" height="36" rx="4" stroke="#475569"/>
+    <line x1="150" y1="122" x2="160" y2="122" stroke="#475569"/>
+    <line x1="150" y1="132" x2="160" y2="132" stroke="#475569"/>
+    <line x1="185" y1="122" x2="187" y2="122" stroke="#64748b"/>
+    <line x1="185" y1="132" x2="187" y2="132" stroke="#64748b"/>
+  </g>
+
+  <!-- Local Isolation Boundary: Refined Dashed Perimeter Line -->
+  <rect x="290" y="85" width="620" height="505" rx="28" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="10 8" opacity="0.75"/>
+  <rect x="296" y="91" width="608" height="493" rx="22" fill="#0b1322" fill-opacity="0.5"/>
+
+  <!-- Local Boundary Label -->
+  <g transform="translate(320, 118)">
+    <circle cx="0" cy="0" r="4" fill="#38bdf8"/>
+    <text x="14" y="4" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#7dd3fc" letter-spacing="1.5" font-weight="600">LOCAL DEVICE BOUNDARY // ISOLATED RUNTIME</text>
+  </g>
+
+  <!-- DEVICES: LAPTOP AND SMARTPHONE PLACED SIDE BY SIDE -->
+
+  <!-- Laptop Base & Screen (Left side of isolation area) -->
+  <g filter="url(#subtleShadow)">
+    <!-- Laptop Chassis -->
+    <rect x="340" y="150" width="360" height="370" rx="14" fill="url(#laptopGrad)" stroke="#475569" stroke-width="1.5"/>
+    <!-- Laptop Trackpad -->
+    <rect x="475" y="445" width="90" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <!-- Laptop Keyboard Deck Silhouette -->
+    <rect x="365" y="325" width="310" height="105" rx="6" fill="#111827" stroke="#1f2937" stroke-width="1"/>
+    <g fill="#1f2937" opacity="0.8">
+      <rect x="375" y="335" width="290" height="12" rx="2"/>
+      <rect x="375" y="352" width="290" height="12" rx="2"/>
+      <rect x="375" y="369" width="290" height="12" rx="2"/>
+      <rect x="375" y="386" width="290" height="12" rx="2"/>
+      <rect x="420" y="403" width="200" height="14" rx="3" fill="#334155"/>
+    </g>
+
+    <!-- Laptop Display Screen (Upper half) -->
+    <rect x="365" y="165" width="310" height="145" rx="6" fill="url(#screenGrad)" stroke="#334155" stroke-width="1"/>
+    <!-- Window Bar -->
+    <rect x="365" y="165" width="310" height="18" rx="6" fill="#1e293b"/>
+    <circle cx="377" cy="174" r="3" fill="#ef4444" opacity="0.8"/>
+    <circle cx="387" cy="174" r="3" fill="#eab308" opacity="0.8"/>
+    <circle cx="397" cy="174" r="3" fill="#22c55e" opacity="0.8"/>
+    <text x="412" y="177" font-family="monospace" font-size="8" fill="#94a3b8">local-llm-engine: ready</text>
+
+    <!-- Editor Lines on Laptop Screen -->
+    <g fill="#38bdf8" opacity="0.85">
+      <rect x="380" y="195" width="130" height="5" rx="1"/>
+      <rect x="380" y="206" width="220" height="4" rx="1" fill="#94a3b8"/>
+      <rect x="380" y="216" width="190" height="4" rx="1" fill="#94a3b8"/>
+      <rect x="380" y="226" width="250" height="4" rx="1" fill="#94a3b8"/>
+      <rect x="380" y="238" width="80" height="4" rx="1" fill="#38bdf8"/>
+      <rect x="380" y="248" width="170" height="4" rx="1" fill="#cbd5e1"/>
+      <rect x="380" y="258" width="140" height="4" rx="1" fill="#cbd5e1"/>
+    </g>
+  </g>
+
+  <!-- Smartphone (Right side of isolation area, parallel to laptop) -->
+  <g filter="url(#subtleShadow)">
+    <!-- Phone Body -->
+    <rect x="735" y="195" width="135" height="280" rx="22" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <!-- Phone Screen -->
+    <rect x="742" y="207" width="121" height="256" rx="16" fill="url(#screenGrad)"/>
+    <!-- Phone Speaker Notch -->
+    <rect x="785" y="214" width="35" height="4" rx="2" fill="#334155"/>
+    <!-- Phone UI Header -->
+    <rect x="752" y="228" width="50" height="6" rx="1" fill="#38bdf8"/>
+    <circle cx="850" cy="231" r="3" fill="#22c55e"/>
+
+    <!-- Mobile Text Processing Interface -->
+    <g fill="#94a3b8" opacity="0.85">
+      <!-- Input block -->
+      <rect x="752" y="244" width="101" height="44" rx="4" fill="#1e293b"/>
+      <rect x="758" y="252" width="70" height="3" rx="1" fill="#e2e8f0"/>
+      <rect x="758" y="260" width="85" height="3" rx="1" fill="#94a3b8"/>
+      <rect x="758" y="268" width="40" height="3" rx="1" fill="#94a3b8"/>
+
+      <!-- Local inference badge -->
+      <rect x="752" y="296" width="60" height="10" rx="3" fill="#0369a1"/>
+      <text x="756" y="304" font-family="monospace" font-size="6" fill="#e0f2fe">ON-DEVICE 4-BIT</text>
+
+      <!-- Streamed output lines -->
+      <rect x="752" y="316" width="95" height="3" rx="1" fill="#f8fafc"/>
+      <rect x="752" y="324" width="90" height="3" rx="1" fill="#f8fafc"/>
+      <rect x="752" y="332" width="100" height="3" rx="1" fill="#f8fafc"/>
+      <rect x="752" y="340" width="75" height="3" rx="1" fill="#f8fafc"/>
+      <rect x="752" y="348" width="85" height="3" rx="1" fill="#94a3b8"/>
+      <rect x="752" y="356" width="60" height="3" rx="1" fill="#94a3b8"/>
+
+      <line x1="752" y1="375" x2="853" y2="375" stroke="#334155" stroke-width="1"/>
+      <!-- Bottom bar -->
+      <rect x="770" y="445" width="65" height="4" rx="2" fill="#475569"/>
+    </g>
+  </g>
+
+  <!-- Restrained Editorial Caption / Tag -->
+  <text x="600" y="628" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#64748b" letter-spacing="3">FIGURE 01 : ON-DEVICE COMPACT ARCHITECTURE</text>
+</svg>

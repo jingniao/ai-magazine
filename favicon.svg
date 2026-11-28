@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#111111"/>
+  <!-- Elegant geometric monogram: IJ (Intelligence Journal) / 智 -->
+  <rect x="14" y="14" width="8" height="36" fill="#ffffff" rx="1"/>
+  <rect x="10" y="14" width="16" height="5" fill="#ffffff" rx="1"/>
+  <rect x="10" y="45" width="16" height="5" fill="#ffffff" rx="1"/>
+  
+  <path d="M 34,14 L 46,14 L 46,38 C 46,45 40,49 32,49 L 30,49 L 30,44 L 32,44 C 36,44 40,42 40,38 L 40,19 L 34,19 Z" fill="#ffffff"/>
+  <!-- Accent dot in top right -->
+  <circle cx="53" cy="16" r="3" fill="#e2e8f0"/>
+</svg>

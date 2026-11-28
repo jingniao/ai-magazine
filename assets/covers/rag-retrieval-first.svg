@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Monochromatic Technical Cyan/Blue Palette -->
+    <linearGradient id="ragBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+
+    <linearGradient id="funnelGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+
+    <filter id="blueGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#38bdf8" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Deep Blue Monochromatic Ground (蓝色单色) -->
+  <rect width="1200" height="675" fill="url(#ragBlueGrad)"/>
+
+  <!-- Blueprint Schematic Grid Lines -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.6">
+    <line x1="80" y1="120" x2="1120" y2="120"/>
+    <line x1="80" y1="555" x2="1120" y2="555"/>
+    <line x1="80" y1="120" x2="80" y2="555"/>
+    <line x1="1120" y1="120" x2="1120" y2="555"/>
+    <line x1="80" y1="337" x2="1120" y2="337" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Header Bar -->
+  <g transform="translate(100, 85)">
+    <text font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#38bdf8" letter-spacing="2.5" font-weight="700">RETRIEVAL-FIRST PIPELINE // FILTRATION PURITY</text>
+    <text x="1000" y="0" text-anchor="end" font-family="monospace" font-size="11" fill="#64748b">07 // RAG PRECISION</text>
+  </g>
+
+  <!-- 1. LEFT: STACK OF INCOMING RAW DOCUMENTS (左侧一叠文档) -->
+  <g transform="translate(120, 190)">
+    <!-- Document Stack Card 1 (Back) -->
+    <rect x="0" y="40" width="170" height="110" rx="3" fill="#1e293b" stroke="#334155" stroke-width="1.5" transform="rotate(-8, 0, 40)"/>
+    <!-- Document Stack Card 2 (Middle) -->
+    <rect x="20" y="70" width="180" height="120" rx="3" fill="#1e293b" stroke="#3b82f6" stroke-width="1" transform="rotate(-3, 20, 70)"/>
+    <!-- Document Stack Card 3 (Foreground) -->
+    <rect x="35" y="95" width="190" height="135" rx="4" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+
+    <!-- Document interior lines -->
+    <g fill="#93c5fd" opacity="0.75" transform="translate(35, 95)">
+      <rect x="18" y="20" width="80" height="5" rx="1.5" fill="#38bdf8"/>
+      <rect x="18" y="34" width="150" height="3" rx="1"/>
+      <rect x="18" y="44" width="130" height="3" rx="1"/>
+      <rect x="18" y="54" width="155" height="3" rx="1"/>
+      <rect x="18" y="64" width="140" height="3" rx="1"/>
+      <rect x="18" y="74" width="110" height="3" rx="1"/>
+      <rect x="18" y="84" width="145" height="3" rx="1"/>
+      <rect x="18" y="94" width="90" height="3" rx="1"/>
+    </g>
+
+    <!-- Intake guide vectors -->
+    <path d="M 230,160 L 390,240" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <path d="M 230,175 L 390,265" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <path d="M 230,190 L 390,290" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  </g>
+
+  <!-- 2. CENTER: THE CLEAN GEOMETRIC FUNNEL (一道漏斗) -->
+  <g transform="translate(420, 200)">
+    <!-- Funnel Wide Mouth -->
+    <polygon points="0,40 180,40 120,240 60,240" fill="#1e3a8a" fill-opacity="0.3" stroke="#60a5fa" stroke-width="2"/>
+    <line x1="0" y1="40" x2="180" y2="40" stroke="#93c5fd" stroke-width="3"/>
+    
+    <!-- Funnel Narrow Neck / Spout -->
+    <rect x="60" y="240" width="60" height="70" fill="#1d4ed8" fill-opacity="0.5" stroke="#60a5fa" stroke-width="2"/>
+
+    <!-- Funnel Internal Filtering Grid Sieve -->
+    <line x1="30" y1="120" x2="150" y2="120" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="50" y1="180" x2="130" y2="180" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <!-- Labels -->
+    <text x="90" y="25" text-anchor="middle" font-family="monospace" font-size="10" fill="#93c5fd" font-weight="700">SEMANTIC SIEVE</text>
+    <text x="90" y="280" text-anchor="middle" font-family="monospace" font-size="9" fill="#e0f2fe">TOP-K PASS</text>
+  </g>
+
+  <!-- Flow Vector from Funnel Spout into Right Box -->
+  <path d="M 540,340 C 620,340 640,340 720,340" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" filter="url(#blueGlow)"/>
+  <polygon points="720,335 735,340 720,345" fill="#38bdf8"/>
+
+  <!-- 3. RIGHT: THE TARGET FRAME WITH ONLY FEW VERIFIED ITEMS (只有少数条目进入右侧的方框) -->
+  <g transform="translate(750, 180)">
+    <!-- Destination Frame -->
+    <rect width="330" height="315" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2" filter="url(#blueGlow)"/>
+    <!-- Header banner inside box -->
+    <rect width="330" height="36" rx="6" fill="#1e3a8a" fill-opacity="0.6"/>
+    <text x="20" y="23" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#ffffff" font-weight="700" letter-spacing="1">GROUNDED CONTEXT // TOP 2 PASS</text>
+
+    <!-- Verified Item 1 (Highlighted Passing Segment) -->
+    <g transform="translate(20, 55)">
+      <rect width="290" height="100" rx="4" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+      <rect x="15" y="15" width="80" height="5" rx="1.5" fill="#38bdf8"/>
+      <rect x="230" y="12" width="45" height="14" rx="2" fill="#2563eb"/>
+      <text x="252" y="22" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffffff" font-weight="700">SCORE 0.94</text>
+      <!-- Text lines inside verified chunk -->
+      <rect x="15" y="32" width="260" height="4" rx="1" fill="#e0f2fe"/>
+      <rect x="15" y="44" width="240" height="4" rx="1" fill="#e0f2fe"/>
+      <rect x="15" y="56" width="250" height="4" rx="1" fill="#93c5fd"/>
+      <rect x="15" y="68" width="180" height="4" rx="1" fill="#93c5fd"/>
+      <circle cx="275" cy="82" r="5" fill="#22c55e"/>
+    </g>
+
+    <!-- Verified Item 2 (Highlighted Passing Segment) -->
+    <g transform="translate(20, 175)">
+      <rect width="290" height="100" rx="4" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+      <rect x="15" y="15" width="80" height="5" rx="1.5" fill="#38bdf8"/>
+      <rect x="230" y="12" width="45" height="14" rx="2" fill="#2563eb"/>
+      <text x="252" y="22" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffffff" font-weight="700">SCORE 0.89</text>
+      <rect x="15" y="32" width="250" height="4" rx="1" fill="#e0f2fe"/>
+      <rect x="15" y="44" width="230" height="4" rx="1" fill="#e0f2fe"/>
+      <rect x="15" y="56" width="260" height="4" rx="1" fill="#93c5fd"/>
+      <rect x="15" y="68" width="140" height="4" rx="1" fill="#93c5fd"/>
+      <circle cx="275" cy="82" r="5" fill="#22c55e"/>
+    </g>
+  </g>
+
+  <!-- 4. BOTTOM: SCATTERED EXCLUDED ITEMS BELOW FUNNEL (漏斗下方散落着被挡下的条目) -->
+  <g transform="translate(380, 500)">
+    <!-- Rejected item 1 -->
+    <g transform="rotate(14)">
+      <rect width="90" height="45" rx="2" fill="#0b1120" stroke="#334155" stroke-width="1"/>
+      <line x1="10" y1="15" x2="60" y2="15" stroke="#475569" stroke-width="2"/>
+      <line x1="10" y1="25" x2="80" y2="25" stroke="#334155" stroke-width="1.5"/>
+      <line x1="10" y1="33" x2="50" y2="33" stroke="#334155" stroke-width="1.5"/>
+      <line x1="75" y1="10" x2="85" y2="20" stroke="#ef4444" stroke-width="1.5"/>
+      <line x1="85" y1="10" x2="75" y2="20" stroke="#ef4444" stroke-width="1.5"/>
+    </g>
+
+    <!-- Rejected item 2 -->
+    <g transform="translate(110, 20) rotate(-10)">
+      <rect width="95" height="48" rx="2" fill="#0b1120" stroke="#334155" stroke-width="1"/>
+      <line x1="10" y1="15" x2="55" y2="15" stroke="#475569" stroke-width="2"/>
+      <line x1="10" y1="25" x2="85" y2="25" stroke="#334155" stroke-width="1.5"/>
+      <line x1="10" y1="33" x2="65" y2="33" stroke="#334155" stroke-width="1.5"/>
+      <line x1="75" y1="10" x2="85" y2="20" stroke="#ef4444" stroke-width="1.5"/>
+      <line x1="85" y1="10" x2="75" y2="20" stroke="#ef4444" stroke-width="1.5"/>
+    </g>
+
+    <!-- Rejected item 3 -->
+    <g transform="translate(220, -10) rotate(8)">
+      <rect width="85" height="42" rx="2" fill="#0b1120" stroke="#334155" stroke-width="1"/>
+      <line x1="10" y1="14" x2="45" y2="14" stroke="#475569" stroke-width="2"/>
+      <line x1="10" y1="23" x2="75" y2="23" stroke="#334155" stroke-width="1.5"/>
+      <line x1="10" y1="30" x2="55" y2="30" stroke="#334155" stroke-width="1.5"/>
+      <line x1="70" y1="8" x2="80" y2="18" stroke="#ef4444" stroke-width="1.5"/>
+      <line x1="80" y1="8" x2="70" y2="18" stroke="#ef4444" stroke-width="1.5"/>
+    </g>
+
+    <text x="140" y="85" text-anchor="middle" font-family="monospace" font-size="9" fill="#475569">DISCARDED UNCORROBORATED NOISE</text>
+  </g>
+</svg>

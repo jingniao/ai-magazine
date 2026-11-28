@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self';">
+  <title>智识志 · INTELLIGENCE JOURNAL</title>
+  <meta name="description" content="智识志是一份关于人工智能的原创读物。关于人工智能的观察、方法与创作。">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#main-content" class="skip-link">跳转到主要内容</a>
+
+  <!-- Top Metadata Ribbon -->
+  <div class="top-ribbon">
+    <div class="site-container top-ribbon-inner">
+      <div class="ribbon-meta">
+        <span class="ribbon-vol">VOL. 01 / 2026</span>
+        <span class="ribbon-sep" aria-hidden="true">/</span>
+        <span class="ribbon-tag">原创 AI 观察与实践</span>
+      </div>
+      <div class="ribbon-date" id="ribbon-date">2026-11-15 · 独立写作</div>
+    </div>
+  </div>
+
+  <!-- Editorial Header & Masthead -->
+  <header class="editorial-header">
+    <div class="site-container">
+      <div class="masthead">
+        <div class="masthead-brand">
+          <a href="./" class="brand-link" id="brand-link">
+            <h1 class="brand-title">智识志</h1>
+            <span class="brand-en">INTELLIGENCE JOURNAL</span>
+          </a>
+        </div>
+        <p class="brand-tagline" id="brand-tagline">关于人工智能的观察、方法与创作</p>
+      </div>
+
+      <!-- Main Navigation & Search Bar -->
+      <nav class="editorial-nav" aria-label="全站主要导航">
+        <div class="nav-links" id="nav-categories">
+          <button type="button" class="nav-item is-active" data-cat="all" aria-current="page">
+            全部 ALL
+          </button>
+          <!-- Dynamic category links loaded by JS -->
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="nav-item nav-item-about" id="nav-about-btn">
+            关于本刊
+          </button>
+          <!-- Local Search Form -->
+          <form class="search-form" id="search-form" role="search">
+            <label for="search-input" class="sr-only">搜索文章内容</label>
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8.5" cy="8.5" r="5.5"/>
+                <line x1="12.5" y1="12.5" x2="17.5" y2="17.5"/>
+              </svg>
+              <input type="search" id="search-input" class="search-input" placeholder="搜索观点、词条、方法..." autocomplete="off">
+              <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="清空搜索" hidden>×</button>
+            </div>
+            <button type="submit" id="search-submit-btn" class="search-submit-btn" aria-label="执行搜索">搜索</button>
+          </form>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Application Container -->
+  <main id="main-content" class="site-main site-container" tabindex="-1">
+    <!-- Feedback and active filter status container -->
+    <div id="filter-status-container" class="filter-status-container" hidden></div>
+
+    <!-- Dynamic View Containers -->
+    <div id="home-view" class="view-section">
+      <!-- Hero Featured Showcase -->
+      <section id="hero-showcase" class="hero-showcase" aria-label="精选头条"></section>
+
+      <!-- Main Editorial Layout: Feed Stream + Narrow Sidebar -->
+      <div class="magazine-grid">
+        <!-- Main Article Stream -->
+        <section class="main-stream" aria-label="文章流">
+          <div class="stream-header">
+            <h2 class="stream-title" id="stream-title">最新文章 / ARTICLES</h2>
+            <span class="stream-count" id="stream-count"></span>
+          </div>
+          <div id="articles-list" class="articles-list">
+            <!-- Article cards rendered by app.js -->
+          </div>
+        </section>
+
+        <!-- Right Narrow Sidebar -->
+        <aside class="editorial-sidebar" aria-label="编辑部与导读">
+          <!-- Journal Introduction Card -->
+          <div class="sidebar-widget widget-intro">
+            <h3 class="widget-title">关于智识志</h3>
+            <p class="widget-intro-text" id="sidebar-intro-text">
+              智识志是一份关于人工智能的原创读物。我们关心模型能做什么、做不到什么，也关心人怎样把这项技术用进真实的工作与创作。
+            </p>
+            <button type="button" class="sidebar-link-btn" id="sidebar-about-btn">查看创刊词与定位 →</button>
+          </div>
+
+          <!-- Category Index Widget -->
+          <div class="sidebar-widget widget-categories">
+            <h3 class="widget-title">栏目分类</h3>
+            <ul class="sidebar-cat-list" id="sidebar-cat-list">
+              <!-- Rendered by JS -->
+            </ul>
+          </div>
+
+          <!-- Curated Featured Picks Widget -->
+          <div class="sidebar-widget widget-picks">
+            <h3 class="widget-title">精选聚焦</h3>
+            <div class="sidebar-picks-list" id="sidebar-picks-list">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Editorial Manifesto Quote Widget -->
+          <div class="sidebar-widget widget-credo">
+            <div class="credo-quote-mark" aria-hidden="true">“</div>
+            <blockquote class="credo-quote">
+              我们把「准确」看得比「好听」重：不给出未经核实的数据，不把推测写成结论，把判断留给读者。
+            </blockquote>
+            <cite class="credo-cite">— 智识志编辑部</cite>
+          </div>
+
+          <!-- Topic Tags Widget -->
+          <div class="sidebar-widget widget-tags">
+            <h3 class="widget-title">核心议题</h3>
+            <div class="sidebar-tags-cloud" id="sidebar-tags-cloud">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Article Detail View -->
+    <article id="article-detail-view" class="view-section article-detail-view" hidden aria-label="文章全文">
+      <!-- Article content rendered dynamically -->
+    </article>
+
+    <!-- About View -->
+    <section id="about-view" class="view-section about-view" hidden aria-label="关于智识志">
+      <!-- About content rendered dynamically -->
+    </section>
+
+    <!-- Empty State View -->
+    <div id="empty-state-view" class="empty-state-view" hidden>
+      <div class="empty-icon" aria-hidden="true">∅</div>
+      <h2 class="empty-title" id="empty-title">未找到相关文章</h2>
+      <p class="empty-desc" id="empty-desc">没有匹配当前筛选条件的内容，建议尝试其他关键词或返回全部文章。</p>
+      <button type="button" class="btn btn-primary" id="empty-reset-btn">查看全部文章</button>
+    </div>
+
+    <!-- Error State View -->
+    <div id="error-state-view" class="error-state-view" hidden role="alert">
+      <h2 class="error-title">内容加载遇到问题</h2>
+      <p class="error-desc" id="error-desc"></p>
+      <button type="button" class="btn btn-secondary" id="error-retry-btn">重新载入</button>
+    </div>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="editorial-footer">
+    <div class="site-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-name">智识志 · INTELLIGENCE JOURNAL</div>
+          <p class="footer-desc">关于人工智能的观察、方法与创作。独立写作，把方法讲清楚，把边界标出来，把判断留给人。</p>
+        </div>
+        <div class="footer-nav">
+          <span class="footer-heading">栏目导航</span>
+          <div class="footer-links" id="footer-categories">
+            <!-- Dynamic category links -->
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span class="footer-heading">出版信息</span>
+          <p class="footer-info-text">2026-11-15 创刊创号 · 原创独立写作</p>
+          <p class="footer-info-text">把方法讲清楚，把边界标出来，把判断留给读者</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 智识志 INTELLIGENCE JOURNAL. 版权所有，原创保留。</p>
+        <button type="button" class="back-to-top-btn" id="back-to-top-btn">返回页面顶部 ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- Warm Industrial Off-White Panel Gradient -->
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+
+    <!-- Metal Switch Bezel Gradient -->
+    <linearGradient id="metalBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+
+    <!-- Translucent Cover Gradient -->
+    <linearGradient id="glassShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#b91c1c" stop-opacity="0.3"/>
+    </linearGradient>
+
+    <filter id="switchShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#334155" flood-opacity="0.18"/>
+    </filter>
+
+    <filter id="shieldShadow" x="-25%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="2" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- LIGHT INDUSTRIAL CONSOLE BACKGROUND (浅色背景，构图规整) -->
+  <rect width="1200" height="675" fill="#ebeeed"/>
+
+  <!-- Console Recessed Faceplate -->
+  <rect x="70" y="80" width="1060" height="515" rx="8" fill="url(#panelGrad)" stroke="#cbd5e1" stroke-width="2"/>
+  
+  <!-- Screws at 4 corners of console faceplate -->
+  <g fill="#94a3b8" stroke="#64748b" stroke-width="1">
+    <circle cx="100" cy="110" r="5"/>
+    <line x1="97" y1="110" x2="103" y2="110"/>
+    <circle cx="1100" cy="110" r="5"/>
+    <line x1="1097" y1="110" x2="1103" y2="110"/>
+    <circle cx="100" cy="565" r="5"/>
+    <line x1="97" y1="565" x2="103" y2="565"/>
+    <circle cx="1100" cy="565" r="5"/>
+    <line x1="1097" y1="565" x2="1103" y2="565"/>
+  </g>
+
+  <!-- Console Top Header -->
+  <g transform="translate(120, 130)">
+    <rect width="260" height="24" rx="2" fill="#0f172a"/>
+    <text x="14" y="16" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="#ffffff" font-weight="700" letter-spacing="1.5">AGENT PERMISSION MATRIX // SWITCHBOARD</text>
+    <line x1="0" y1="40" x2="960" y2="40" stroke="#cbd5e1" stroke-width="1.5"/>
+  </g>
+
+  <!-- A DISCIPLINED ROW OF PARALLEL TOGGLE SWITCHES (一排并列的开关) -->
+  <!-- We have 6 switches in a row: 
+       #1: Routine Read (Open)
+       #2: Local Query (Open)
+       #3: Irreversible Execute / Mutate External (Under Translucent Safety Cover with "请确认" tag)
+       #4: Draft Synthesis (Open)
+       #5: Destructive Purge / Financial Transaction (Under Translucent Safety Cover with "请确认" tag)
+       #6: Cache Inspection (Open)
+  -->
+
+  <!-- SWITCH 1: READ ROUTINE (Bare Toggle) -->
+  <g filter="url(#switchShadow)" transform="translate(150, 220)">
+    <!-- Base Plate -->
+    <rect width="120" height="260" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="60" y="32" text-anchor="middle" font-family="monospace" font-size="10" fill="#64748b" font-weight="600">SW-01: READ</text>
+    
+    <!-- Status indicator LED -->
+    <circle cx="60" cy="58" r="6" fill="#22c55e"/>
+    
+    <!-- Metal Bezel & Switch Slot -->
+    <rect x="42" y="90" width="36" height="110" rx="18" fill="url(#metalBezel)" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="52" y="100" width="16" height="90" rx="8" fill="#1e293b"/>
+    <!-- Toggle Lever (Flipped UP = Enabled) -->
+    <rect x="49" y="105" width="22" height="42" rx="11" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="60" cy="116" r="6" fill="#cbd5e1"/>
+
+    <!-- Bottom label -->
+    <rect x="15" y="225" width="90" height="18" rx="2" fill="#f1f5f9"/>
+    <text x="60" y="238" text-anchor="middle" font-family="monospace" font-size="9" fill="#475569">UNRESTRICTED</text>
+  </g>
+
+  <!-- SWITCH 2: LOCAL QUERY (Bare Toggle) -->
+  <g filter="url(#switchShadow)" transform="translate(310, 220)">
+    <rect width="120" height="260" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="60" y="32" text-anchor="middle" font-family="monospace" font-size="10" fill="#64748b" font-weight="600">SW-02: QUERY</text>
+    
+    <circle cx="60" cy="58" r="6" fill="#22c55e"/>
+    
+    <rect x="42" y="90" width="36" height="110" rx="18" fill="url(#metalBezel)" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="52" y="100" width="16" height="90" rx="8" fill="#1e293b"/>
+    <!-- Toggle Lever (Flipped UP) -->
+    <rect x="49" y="105" width="22" height="42" rx="11" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="60" cy="116" r="6" fill="#cbd5e1"/>
+
+    <rect x="15" y="225" width="90" height="18" rx="2" fill="#f1f5f9"/>
+    <text x="60" y="238" text-anchor="middle" font-family="monospace" font-size="9" fill="#475569">UNRESTRICTED</text>
+  </g>
+
+  <!-- SWITCH 3: CRITICAL WRITE / MUTATE (COVERED BY TRANSLUCENT SHIELD WITH "请确认" LABEL) -->
+  <g filter="url(#switchShadow)" transform="translate(470, 220)">
+    <!-- Base Plate -->
+    <rect width="120" height="260" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="60" y="32" text-anchor="middle" font-family="monospace" font-size="10" fill="#dc2626" font-weight="700">SW-03: MUTATE</text>
+    
+    <!-- Red warning LED -->
+    <circle cx="60" cy="58" r="6" fill="#ef4444"/>
+    
+    <!-- Switch mechanism underneath -->
+    <rect x="42" y="90" width="36" height="110" rx="18" fill="url(#metalBezel)" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="52" y="100" width="16" height="90" rx="8" fill="#1e293b"/>
+    <!-- Toggle Lever (Down = Locked) -->
+    <rect x="49" y="145" width="22" height="42" rx="11" fill="#991b1b" stroke="#f87171" stroke-width="1.5"/>
+
+    <!-- THE TRANSLUCENT PROTECTIVE COVER (透明罩盖住并贴有「请确认」的小标签) -->
+    <g filter="url(#shieldShadow)" transform="translate(10, 70)">
+      <!-- Top Hinge Bracket -->
+      <rect x="25" y="-12" width="50" height="12" rx="2" fill="#475569" stroke="#334155"/>
+      <circle cx="35" cy="-6" r="2.5" fill="#94a3b8"/>
+      <circle cx="65" cy="-6" r="2.5" fill="#94a3b8"/>
+
+      <!-- Translucent Glass / Acrylic Shield -->
+      <rect width="100" height="145" rx="8" fill="url(#glassShield)" stroke="#ef4444" stroke-width="2"/>
+      <!-- Shield highlight reflections -->
+      <line x1="12" y1="12" x2="12" y2="130" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+      <line x1="22" y1="16" x2="22" y2="60" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+
+      <!-- Bold Warning Label Stamp on Cover: "请确认" -->
+      <g transform="translate(10, 48)">
+        <rect width="80" height="34" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
+        <text x="40" y="18" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#b91c1c" font-weight="900" letter-spacing="1">请确认</text>
+        <text x="40" y="28" text-anchor="middle" font-family="monospace" font-size="7" fill="#7f1d1d" font-weight="700">CONFIRM REQ</text>
+      </g>
+    </g>
+
+    <rect x="15" y="225" width="90" height="18" rx="2" fill="#fee2e2"/>
+    <text x="60" y="238" text-anchor="middle" font-family="monospace" font-size="9" fill="#dc2626" font-weight="700">HUMAN GATE</text>
+  </g>
+
+  <!-- SWITCH 4: DRAFT SYNTHESIS (Bare Toggle) -->
+  <g filter="url(#switchShadow)" transform="translate(630, 220)">
+    <rect width="120" height="260" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="60" y="32" text-anchor="middle" font-family="monospace" font-size="10" fill="#64748b" font-weight="600">SW-04: DRAFT</text>
+    
+    <circle cx="60" cy="58" r="6" fill="#22c55e"/>
+    
+    <rect x="42" y="90" width="36" height="110" rx="18" fill="url(#metalBezel)" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="52" y="100" width="16" height="90" rx="8" fill="#1e293b"/>
+    <rect x="49" y="105" width="22" height="42" rx="11" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="60" cy="116" r="6" fill="#cbd5e1"/>
+
+    <rect x="15" y="225" width="90" height="18" rx="2" fill="#f1f5f9"/>
+    <text x="60" y="238" text-anchor="middle" font-family="monospace" font-size="9" fill="#475569">UNRESTRICTED</text>
+  </g>
+
+  <!-- SWITCH 5: EXTERNAL DISPATCH / DESTRUCTIVE (COVERED BY TRANSLUCENT SHIELD WITH "请确认" LABEL) -->
+  <g filter="url(#switchShadow)" transform="translate(790, 220)">
+    <rect width="120" height="260" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="60" y="32" text-anchor="middle" font-family="monospace" font-size="10" fill="#dc2626" font-weight="700">SW-05: DISPATCH</text>
+    
+    <circle cx="60" cy="58" r="6" fill="#ef4444"/>
+    
+    <rect x="42" y="90" width="36" height="110" rx="18" fill="url(#metalBezel)" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="52" y="100" width="16" height="90" rx="8" fill="#1e293b"/>
+    <rect x="49" y="145" width="22" height="42" rx="11" fill="#991b1b" stroke="#f87171" stroke-width="1.5"/>
+
+    <!-- Translucent Cover with "请确认" -->
+    <g filter="url(#shieldShadow)" transform="translate(10, 70)">
+      <rect x="25" y="-12" width="50" height="12" rx="2" fill="#475569" stroke="#334155"/>
+      <circle cx="35" cy="-6" r="2.5" fill="#94a3b8"/>
+      <circle cx="65" cy="-6" r="2.5" fill="#94a3b8"/>
+
+      <rect width="100" height="145" rx="8" fill="url(#glassShield)" stroke="#ef4444" stroke-width="2"/>
+      <line x1="12" y1="12" x2="12" y2="130" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+      <line x1="22" y1="16" x2="22" y2="60" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+
+      <!-- Label -->
+      <g transform="translate(10, 48)">
+        <rect width="80" height="34" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
+        <text x="40" y="18" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#b91c1c" font-weight="900" letter-spacing="1">请确认</text>
+        <text x="40" y="28" text-anchor="middle" font-family="monospace" font-size="7" fill="#7f1d1d" font-weight="700">CONFIRM REQ</text>
+      </g>
+    </g>
+
+    <rect x="15" y="225" width="90" height="18" rx="2" fill="#fee2e2"/>
+    <text x="60" y="238" text-anchor="middle" font-family="monospace" font-size="9" fill="#dc2626" font-weight="700">HUMAN GATE</text>
+  </g>
+
+  <!-- SWITCH 6: CACHE INSPECTION (Bare Toggle) -->
+  <g filter="url(#switchShadow)" transform="translate(950, 220)">
+    <rect width="120" height="260" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="60" y="32" text-anchor="middle" font-family="monospace" font-size="10" fill="#64748b" font-weight="600">SW-06: CACHE</text>
+    
+    <circle cx="60" cy="58" r="6" fill="#22c55e"/>
+    
+    <rect x="42" y="90" width="36" height="110" rx="18" fill="url(#metalBezel)" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="52" y="100" width="16" height="90" rx="8" fill="#1e293b"/>
+    <rect x="49" y="105" width="22" height="42" rx="11" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="60" cy="116" r="6" fill="#cbd5e1"/>
+
+    <rect x="15" y="225" width="90" height="18" rx="2" fill="#f1f5f9"/>
+    <text x="60" y="238" text-anchor="middle" font-family="monospace" font-size="9" fill="#475569">UNRESTRICTED</text>
+  </g>
+
+  <!-- Bottom Console Status Summary -->
+  <text x="600" y="555" text-anchor="middle" font-family="monospace" font-size="11" fill="#64748b" letter-spacing="2">STATUS: SAFE PROTOCOL ACTIVE // 2 CRITICAL GATES ARMED</text>
+</svg>

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Restrained Warm Light Gray Ground -->
+  <rect width="1200" height="675" fill="#f5f4f0"/>
+
+  <!-- Editorial Grid Markers -->
+  <g stroke="#e2ded4" stroke-width="1">
+    <line x1="80" y1="80" x2="1120" y2="80"/>
+    <line x1="80" y1="595" x2="1120" y2="595"/>
+    <line x1="80" y1="80" x2="80" y2="595"/>
+    <line x1="1120" y1="80" x2="1120" y2="595"/>
+  </g>
+
+  <!-- Editorial Top Label -->
+  <text x="120" y="115" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#78716c" letter-spacing="2" font-weight="600">INPUT CHANNELS &amp; CONVERGENCE</text>
+  <text x="1080" y="115" text-anchor="end" font-family="monospace" font-size="11" fill="#a8a29e">02 // MULTIMODAL</text>
+
+  <!-- 1. LEFT: Crisp Geometric Data Chart Card -->
+  <g filter="url(#cardShadow)" transform="translate(120, 160)">
+    <!-- White Paper Card -->
+    <rect width="250" height="240" rx="4" fill="#ffffff" stroke="#e5e5e0" stroke-width="1.5"/>
+    <!-- Card Header -->
+    <rect x="20" y="24" width="70" height="7" rx="2" fill="#1c1917"/>
+    <text x="20" y="46" font-family="monospace" font-size="9" fill="#a8a29e">CHANNEL A: VECTOR METRIC</text>
+    
+    <!-- Coordinate lines -->
+    <line x1="30" y1="190" x2="220" y2="190" stroke="#d6d3d1" stroke-width="1"/>
+    <line x1="30" y1="70" x2="30" y2="190" stroke="#d6d3d1" stroke-width="1"/>
+    
+    <!-- Bar charts -->
+    <rect x="50" y="130" width="16" height="60" fill="#e7e5e4"/>
+    <rect x="75" y="100" width="16" height="90" fill="#d6d3d1"/>
+    <rect x="100" y="145" width="16" height="45" fill="#e7e5e4"/>
+    <rect x="125" y="85" width="16" height="105" fill="#1c1917"/>
+    <rect x="150" y="115" width="16" height="75" fill="#78716c"/>
+    <rect x="175" y="135" width="16" height="55" fill="#d6d3d1"/>
+
+    <!-- Data trendline -->
+    <polyline points="58,125 83,90 108,140 133,75 158,105 183,125" fill="none" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="133" cy="75" r="4" fill="#2563eb"/>
+
+    <!-- Source Output Terminal Pin -->
+    <circle id="pin-chart" cx="250" cy="120" r="5" fill="#1c1917"/>
+  </g>
+
+  <!-- 2. CENTER: Clean UI Screenshot / Interface Wireframe Card -->
+  <g filter="url(#cardShadow)" transform="translate(430, 140)">
+    <!-- Wireframe Card -->
+    <rect width="320" height="250" rx="4" fill="#ffffff" stroke="#e5e5e0" stroke-width="1.5"/>
+    <!-- Browser/App Chrome -->
+    <rect width="320" height="28" rx="4" fill="#f5f5f4"/>
+    <circle cx="18" cy="14" r="3.5" fill="#d6d3d1"/>
+    <circle cx="28" cy="14" r="3.5" fill="#d6d3d1"/>
+    <circle cx="38" cy="14" r="3.5" fill="#d6d3d1"/>
+    <rect x="60" y="8" width="160" height="12" rx="3" fill="#e7e5e4"/>
+
+    <text x="20" y="48" font-family="monospace" font-size="9" fill="#a8a29e">CHANNEL B: UI CAPTURE / SPATIAL</text>
+
+    <!-- UI Mockup Elements -->
+    <rect x="20" y="60" width="85" height="155" rx="3" fill="#fafaf9" stroke="#f0eee9"/>
+    <rect x="30" y="72" width="60" height="6" rx="2" fill="#d6d3d1"/>
+    <rect x="30" y="88" width="50" height="4" rx="2" fill="#e7e5e4"/>
+    <rect x="30" y="98" width="45" height="4" rx="2" fill="#e7e5e4"/>
+    <rect x="30" y="108" width="55" height="4" rx="2" fill="#e7e5e4"/>
+
+    <!-- Image Placeholder Box in UI -->
+    <rect x="120" y="60" width="180" height="90" rx="3" fill="#f5f5f4" stroke="#e5e5e0"/>
+    <polygon points="135,135 170,95 210,135" fill="#e2ded4"/>
+    <polygon points="195,135 230,105 275,135" fill="#d6d3d1"/>
+    <circle cx="255" cy="85" r="8" fill="#e7e5e4"/>
+
+    <!-- Text rows in UI -->
+    <rect x="120" y="162" width="160" height="6" rx="2" fill="#292524"/>
+    <rect x="120" y="174" width="140" height="5" rx="2" fill="#a8a29e"/>
+    <rect x="120" y="184" width="110" height="5" rx="2" fill="#d6d3d1"/>
+    <rect x="120" y="196" width="60" height="14" rx="3" fill="#1c1917"/>
+
+    <!-- Source Output Terminal Pin -->
+    <circle id="pin-ui" cx="160" cy="250" r="5" fill="#1c1917"/>
+  </g>
+
+  <!-- 3. RIGHT: Acoustic Waveform Diagram Card -->
+  <g filter="url(#cardShadow)" transform="translate(810, 160)">
+    <!-- Card -->
+    <rect width="270" height="240" rx="4" fill="#ffffff" stroke="#e5e5e0" stroke-width="1.5"/>
+    <rect x="20" y="24" width="70" height="7" rx="2" fill="#1c1917"/>
+    <text x="20" y="46" font-family="monospace" font-size="9" fill="#a8a29e">CHANNEL C: ACOUSTIC SPECTROGRAM</text>
+
+    <!-- Waveform Box -->
+    <rect x="20" y="60" width="230" height="145" rx="3" fill="#18181b"/>
+    <line x1="20" y1="132" x2="250" y2="132" stroke="#27272a" stroke-width="1"/>
+
+    <!-- Audio waveform bars -->
+    <g fill="#a1a1aa">
+      <rect x="35" y="127" width="2" height="10" rx="1"/>
+      <rect x="42" y="120" width="2" height="24" rx="1"/>
+      <rect x="49" y="112" width="2" height="40" rx="1"/>
+      <rect x="56" y="105" width="2" height="54" rx="1"/>
+      <rect x="63" y="118" width="2" height="28" rx="1"/>
+      <rect x="70" y="98" width="2" height="68" rx="1" fill="#38bdf8"/>
+      <rect x="77" y="80" width="2" height="104" rx="1" fill="#38bdf8"/>
+      <rect x="84" y="92" width="2" height="80" rx="1" fill="#38bdf8"/>
+      <rect x="91" y="110" width="2" height="44" rx="1"/>
+      <rect x="98" y="122" width="2" height="20" rx="1"/>
+      <rect x="105" y="125" width="2" height="14" rx="1"/>
+      <rect x="112" y="115" width="2" height="34" rx="1"/>
+      <rect x="119" y="88" width="2" height="88" rx="1" fill="#38bdf8"/>
+      <rect x="126" y="70" width="2" height="124" rx="1" fill="#38bdf8"/>
+      <rect x="133" y="85" width="2" height="94" rx="1" fill="#38bdf8"/>
+      <rect x="140" y="102" width="2" height="60" rx="1"/>
+      <rect x="147" y="115" width="2" height="34" rx="1"/>
+      <rect x="154" y="120" width="2" height="24" rx="1"/>
+      <rect x="161" y="105" width="2" height="54" rx="1"/>
+      <rect x="168" y="90" width="2" height="84" rx="1" fill="#38bdf8"/>
+      <rect x="175" y="95" width="2" height="74" rx="1"/>
+      <rect x="182" y="112" width="2" height="40" rx="1"/>
+      <rect x="189" y="122" width="2" height="20" rx="1"/>
+      <rect x="196" y="126" width="2" height="12" rx="1"/>
+      <rect x="203" y="118" width="2" height="28" rx="1"/>
+      <rect x="210" y="110" width="2" height="44" rx="1"/>
+      <rect x="217" y="124" width="2" height="16" rx="1"/>
+      <rect x="224" y="128" width="2" height="8" rx="1"/>
+    </g>
+
+    <!-- Source Output Terminal Pin -->
+    <circle id="pin-wave" cx="0" cy="120" r="5" fill="#1c1917"/>
+  </g>
+
+  <!-- REFINED LEAD LINES (引线) CONVERGING TO THE BLANK FRAME -->
+  <g stroke="#1c1917" stroke-width="1.5" fill="none">
+    <!-- Lead line from Chart (370, 280) -->
+    <path d="M 370,280 C 430,280 440,430 500,470" stroke-dasharray="6 4"/>
+    <!-- Lead line from UI wireframe (590, 390) -->
+    <path d="M 590,390 L 590,455"/>
+    <!-- Lead line from Waveform (810, 280) -->
+    <path d="M 810,280 C 750,280 740,430 680,470" stroke-dasharray="6 4"/>
+  </g>
+
+  <!-- 4. BOTTOM CENTER: THE CENTRAL BLANK RECTANGULAR FRAME (同一个空白方框) -->
+  <g filter="url(#cardShadow)" transform="translate(460, 460)">
+    <!-- Pure White Blank Frame with High Editorial Contrast -->
+    <rect width="280" height="125" rx="4" fill="#ffffff" stroke="#1c1917" stroke-width="2"/>
+    
+    <!-- Fine corner registration marks inside the blank frame -->
+    <path d="M 12,20 L 12,12 L 20,12" stroke="#a8a29e" stroke-width="1.5" fill="none"/>
+    <path d="M 268,20 L 268,12 L 260,12" stroke="#a8a29e" stroke-width="1.5" fill="none"/>
+    <path d="M 12,105 L 12,113 L 20,113" stroke="#a8a29e" stroke-width="1.5" fill="none"/>
+    <path d="M 268,105 L 268,113 L 260,113" stroke="#a8a29e" stroke-width="1.5" fill="none"/>
+
+    <!-- Subtle crosshair in center of blank frame symbolizing pending synthesis -->
+    <line x1="140" y1="52" x2="140" y2="72" stroke="#d6d3d1" stroke-width="1"/>
+    <line x1="130" y1="62" x2="150" y2="62" stroke="#d6d3d1" stroke-width="1"/>
+
+    <!-- Convergence Entry Indicators -->
+    <circle cx="40" cy="10" r="3" fill="#1c1917"/>
+    <circle cx="130" cy="0" r="3" fill="#1c1917"/>
+    <circle cx="220" cy="10" r="3" fill="#1c1917"/>
+
+    <text x="140" y="85" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#57534e" letter-spacing="2" font-weight="500">BLANK RECEPTACLE</text>
+    <text x="140" y="100" text-anchor="middle" font-family="monospace" font-size="9" fill="#a8a29e">AWAITING CORROBORATION</text>
+  </g>
+</svg>
