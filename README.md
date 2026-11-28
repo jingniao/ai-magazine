@@ -40,6 +40,7 @@ C:\Users\luanf\ai-magazine\
 ├── preview.mjs                    # Node.js 标准库静态服务 (默认绑定 127.0.0.1:4178)
 ├── deploy.sh                      # Linux 原生部署与 systemd 自动保活
 ├── install.sh                     # 从 GitHub 拉取最新版并调用 deploy.sh
+├── manage.sh                      # 服务器交互管理菜单
 └── README.md                      # 本说明文档
 ```
 
@@ -179,3 +180,33 @@ systemctl disable --now ai-magazine   # 同时关闭开机自启
 已部署旧版本时，在项目目录重新执行 `./deploy.sh`，脚本会更新并重启服务，将监听地址改为本机。
 
 外层反代负责有效域名证书、TLS 1.3 与 HTTP/2；若该域名用作 REALITY 的目标，`target/dest` 指向外层的 TLS 服务。这个 `18443` 端口是 HTTP 上游，不能直接充当 REALITY 的 TLS 目标。外层实际域名、证书与 REALITY 配置尚未提供，未进行端到端验证。
+
+## 8. 服务器管理菜单
+
+在使用 systemd 的 Linux 服务器上，以 root 下载并打开菜单：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/jingniao/ai-magazine/main/manage.sh -o manage.sh && bash manage.sh
+```
+
+以后在脚本所在目录执行 `bash manage.sh` 即可；从 Git 克隆的项目也可以直接执行 `./manage.sh`。非 root 用户使用 `sudo bash manage.sh`。菜单需要交互终端，不能用 `curl | bash` 执行。
+
+```text
+智识志 · 服务器管理
+  1. 安装
+  2. 更新
+  3. 启动
+  4. 停止
+  5. 重启
+  6. 查看日志
+  7. 卸载
+  0. 退出
+```
+
+- 安装：询问端口，回车使用 18443，调用现有 GitHub 一键安装入口。依赖要求与第 7 节相同。
+- 更新：从当前 systemd 服务读取并保留端口，下载 `main` 分支重新部署。更新会启动服务并产生短暂中断；监听地址继续固定为 `127.0.0.1`。
+- 启动、停止、重启：管理 `ai-magazine.service`。停止后不会被保活机制立即拉起，开机自启设置仍保留。
+- 查看日志：显示最近 100 行后返回菜单；持续跟踪可另行执行 `journalctl -u ai-magazine -f`。
+- 卸载：列出删除范围，输入 `UNINSTALL` 后停止服务、取消自启，删除服务文件及 `/opt/ai-magazine`（包含所有旧发布版本）。保留 Node.js、源码目录、下载的菜单脚本和系统 journal 日志。删除前检查安装路径，遇到指向其他位置的链接会停止。
+
+命令失败时保留原始错误并退出菜单；修正原因后重新运行。菜单仅操作带有本项目标记的服务，不接管同名的其他服务。
