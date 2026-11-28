@@ -39,6 +39,7 @@ C:\Users\luanf\ai-magazine\
 ├── app.js                         # 原生前端状态管理、路由与安全 DOM 渲染
 ├── preview.mjs                    # Node.js 标准库静态服务 (默认绑定 127.0.0.1:4178)
 ├── deploy.sh                      # Linux 原生部署与 systemd 自动保活
+├── install.sh                     # 从 GitHub 拉取最新版并调用 deploy.sh
 └── README.md                      # 本说明文档
 ```
 
@@ -126,6 +127,20 @@ node preview.mjs
 - **HTTP 响应头建议**：生产部署时建议在 Web 服务器上补充配置 `X-Content-Type-Options: nosniff` 以及 `Content-Security-Policy: frame-ancestors 'self'`（或 `X-Frame-Options: SAMEORIGIN`）。
 
 ## 7. Linux 一键部署（宿主机运行，无容器）
+
+**从 GitHub 直接拉取搭建：** 在实际服务器以 root 执行以下一行，无需预先下载整个项目，也不需要 Git：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/jingniao/ai-magazine/main/install.sh -o install-ai-magazine.sh && bash install-ai-magazine.sh
+```
+
+需要 Bash、curl、有效的系统 CA 证书、tar 和 systemd。Debian/Ubuntu 缺少下载工具时，先执行 `apt-get update && apt-get install -y curl ca-certificates tar`。Node.js 依赖由现有部署脚本处理。
+
+脚本下载仓库 `main` 分支的源码到临时目录，再调用 `deploy.sh`。下载或解压失败会直接退出；成功或失败退出均清理本次临时目录。它不会修改已有源码目录，运行文件仍发布到 `/opt/ai-magazine/releases/`。需要更新时再次执行相同命令，服务会重新部署并短暂重启。默认仍只监听 `127.0.0.1:18443`。
+
+若需指定端口，在首次下载后执行 `PORT=23456 bash install-ai-magazine.sh`；非 root 用户使用 `sudo env PORT=23456 bash install-ai-magazine.sh`。直接下载的文件由 Bash 执行，无需手动添加执行权限。通过 Git 克隆或下载源码包时，也可以执行 `./install.sh`。
+
+**已有项目文件时：**
 
 适用于使用 systemd 的 Linux。将部署包解压到实际服务器，以 root 在解压后的项目目录执行：
 
