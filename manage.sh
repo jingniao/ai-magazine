@@ -2,16 +2,20 @@
 set -Eeuo pipefail
 trap 'printf "操作失败：第 %s 行，命令：%s\n" "$LINENO" "$BASH_COMMAND" >&2' ERR
 
-SERVICE=ai-magazine.service
-SERVICE_FILE=/etc/systemd/system/ai-magazine.service
 INSTALL_DIR=/opt/ai-magazine
 
 if (( EUID != 0 )); then
   echo '请使用 root 执行，或使用 sudo bash manage.sh。' >&2
   exit 1
 fi
-if ! command -v systemctl >/dev/null || [[ ! -d /run/systemd/system ]]; then
-  echo '需要以 systemd 为服务管理器的 Linux 主机。' >&2
+if command -v systemctl >/dev/null && [[ -d /run/systemd/system ]]; then
+  SERVICE_MANAGER=systemd
+  SERVICE_FILE=/etc/systemd/system/ai-magazine.service
+elif [[ -f /etc/alpine-release && -d /run/openrc ]] && command -v rc-service >/dev/null && command -v supervise-daemon >/dev/null; then
+  SERVICE_MANAGER=openrc
+  SERVICE_FILE=/etc/init.d/ai-magazine
+else
+  echo '需要运行 systemd 的 Linux 主机，或运行 OpenRC 的 Alpine 主机。' >&2
   exit 1
 fi
 if [[ ! -t 0 ]]; then
@@ -24,9 +28,17 @@ require_service() {
     echo '尚未安装，请先选择安装。' >&2
     exit 1
   fi
-  if ! head -n 1 "$SERVICE_FILE" | grep -qx '# Managed by ai-magazine/deploy.sh'; then
+  if ! grep -qx '# Managed by ai-magazine/deploy.sh' "$SERVICE_FILE"; then
     echo '同名服务不属于本项目，已停止操作。' >&2
     exit 1
+  fi
+}
+
+service_action() {
+  if [[ "$SERVICE_MANAGER" == systemd ]]; then
+    systemctl "$1" ai-magazine.service
+  else
+    rc-service ai-magazine "$1"
   fi
 }
 
@@ -59,12 +71,17 @@ install_service() {
 update_service() {
   require_service
   local service_environment port
-  service_environment="$(systemctl show "$SERVICE" --property=Environment --value)"
-  if [[ ! "$service_environment" =~ (^|[[:space:]])PORT=([0-9]+)($|[[:space:]]) ]]; then
-    echo '无法从现有服务读取 PORT，请检查 systemctl cat ai-magazine。' >&2
-    exit 1
+  if [[ "$SERVICE_MANAGER" == systemd ]]; then
+    service_environment="$(systemctl show ai-magazine.service --property=Environment --value)"
+    if [[ ! "$service_environment" =~ (^|[[:space:]])PORT=([0-9]+)($|[[:space:]]) ]]; then
+      echo '无法从现有服务读取 PORT，请检查 systemctl cat ai-magazine。' >&2
+      exit 1
+    fi
+    port="${BASH_REMATCH[2]}"
+  else
+    service_environment="$(grep -E '^export PORT=[0-9]+$' "$SERVICE_FILE")"
+    port="${service_environment#export PORT=}"
   fi
-  port="${BASH_REMATCH[2]}"
   printf '将保留端口 %s，拉取最新版并重新部署。\n' "$port"
   deploy_latest "$port"
 }
@@ -86,9 +103,16 @@ uninstall_service() {
     echo '已取消卸载。'
     return
   fi
-  systemctl disable --now "$SERVICE"
+  if [[ "$SERVICE_MANAGER" == systemd ]]; then
+    systemctl disable --now ai-magazine.service
+  else
+    rc-update del ai-magazine default
+    rc-service ai-magazine stop
+  fi
   rm -- "$SERVICE_FILE"
-  systemctl daemon-reload
+  if [[ "$SERVICE_MANAGER" == systemd ]]; then
+    systemctl daemon-reload
+  fi
   rm -rf -- "$INSTALL_DIR"
   echo '已卸载服务并删除发布目录。'
 }
@@ -104,22 +128,34 @@ while true; do
     2) update_service ;;
     3)
       require_service
-      systemctl start "$SERVICE"
-      systemctl is-active "$SERVICE"
+      service_action start
+      if [[ "$SERVICE_MANAGER" == systemd ]]; then
+        service_action is-active
+      else
+        service_action status
+      fi
       ;;
     4)
       require_service
-      systemctl stop "$SERVICE"
+      service_action stop
       echo '已停止服务，开机自启设置保留。'
       ;;
     5)
       require_service
-      systemctl restart "$SERVICE"
-      systemctl is-active "$SERVICE"
+      service_action restart
+      if [[ "$SERVICE_MANAGER" == systemd ]]; then
+        service_action is-active
+      else
+        service_action status
+      fi
       ;;
     6)
       require_service
-      journalctl -u "$SERVICE" -n 100 --no-pager
+      if [[ "$SERVICE_MANAGER" == systemd ]]; then
+        journalctl -u ai-magazine.service -n 100 --no-pager
+      else
+        tail -n 100 /var/log/ai-magazine.log
+      fi
       ;;
     7) uninstall_service ;;
     0) exit 0 ;;
